@@ -307,7 +307,7 @@ func (c *Client) progressive(ctx context.Context, path []string, ref string, sta
 	if err != nil {
 		return nil, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	con := &Console{Start: start, MoreData: resp.Header.Get("X-More-Data") == "true"}
 	if s, err := strconv.ParseInt(resp.Header.Get("X-Text-Size"), 10, 64); err == nil {
@@ -369,7 +369,7 @@ func (c *Client) GetArtifact(ctx context.Context, path []string, ref, relativePa
 	if err != nil {
 		return nil, false, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	b, err := io.ReadAll(io.LimitReader(resp.Body, int64(maxBytes)+1))
 	if err != nil {
 		return nil, false, fmt.Errorf("read artifact: %w", err)

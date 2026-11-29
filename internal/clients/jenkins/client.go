@@ -119,7 +119,7 @@ func newHTTPClient(opts Options) (*http.Client, error) {
 		}
 		tlsCfg.RootCAs = pool
 	}
-	tlsCfg.InsecureSkipVerify = opts.InsecureSkipVerify //nolint:gosec // explicit operator opt-in
+	tlsCfg.InsecureSkipVerify = opts.InsecureSkipVerify
 	tr.TLSClientConfig = tlsCfg
 	timeout := opts.Timeout
 	if timeout <= 0 {
@@ -180,7 +180,7 @@ func (c *Client) send(ctx context.Context, u *url.URL) (*http.Response, error) {
 	if resp.StatusCode >= 200 && resp.StatusCode < 300 {
 		return resp, nil
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
 
 	return nil, &APIError{Status: resp.StatusCode, Reason: reason(resp)}
@@ -221,7 +221,7 @@ func (c *Client) getJSON(ctx context.Context, u *url.URL, tree string, out any) 
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if ct := resp.Header.Get("Content-Type"); ct != "" && !strings.Contains(ct, "json") {
 		return fmt.Errorf("unexpected %q response from Jenkins (an SSO login page? refresh JENKINS_SESSION)", ct)
 	}
