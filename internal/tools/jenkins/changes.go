@@ -169,14 +169,14 @@ type compareOutput struct {
 	Notes            []string    `json:"notes,omitempty"`
 }
 
-func (t *Tools) side(ctx context.Context, path []string, ref string) (*client.Build, BuildSide, error) {
+func (t *Tools) side(ctx context.Context, path []string, ref string) (BuildSide, error) {
 	n, _, _, err := t.api.ResolveBuild(ctx, path, ref)
 	if err != nil {
-		return nil, BuildSide{}, err
+		return BuildSide{}, err
 	}
 	b, err := t.api.GetBuild(ctx, path, fmt.Sprint(n))
 	if err != nil {
-		return nil, BuildSide{}, err
+		return BuildSide{}, err
 	}
 	s := BuildSide{Build: b.Number, Result: b.Result, StartedAt: millisToRFC3339(b.Timestamp),
 		DurationSeconds: float64(b.Duration) / 1000, Agent: b.BuiltOn, Git: gitOf(b), Parameters: map[string]string{}}
@@ -192,7 +192,7 @@ func (t *Tools) side(ctx context.Context, path []string, ref string) (*client.Bu
 		}
 	}
 
-	return b, s, nil
+	return s, nil
 }
 
 func (t *Tools) compareBuilds(ctx context.Context, _ *mcp.CallToolRequest, in compareInput) (*mcp.CallToolResult, compareOutput, error) {
@@ -211,11 +211,11 @@ func (t *Tools) compareBuilds(ctx context.Context, _ *mcp.CallToolRequest, in co
 	if err != nil {
 		return nil, compareOutput{}, err
 	}
-	_, base, err := t.side(ctx, path, baseRef)
+	base, err := t.side(ctx, path, baseRef)
 	if err != nil {
 		return nil, compareOutput{}, wrap(err)
 	}
-	_, target, err := t.side(ctx, path, targetRef)
+	target, err := t.side(ctx, path, targetRef)
 	if err != nil {
 		return nil, compareOutput{}, wrap(err)
 	}

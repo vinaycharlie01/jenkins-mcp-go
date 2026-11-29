@@ -59,10 +59,6 @@ var readOnly = &mcp.ToolAnnotations{ReadOnlyHint: true, IdempotentHint: true, Op
 
 func ptr[T any](v T) *T { return &v }
 
-const pathHelp = "Job path relative to the configured base folder, slash-separated, e.g. my-service/main. " +
-	"Multibranch branch names containing '/' are written with %2F as Jenkins shows them (feature%2Fx). " +
-	"Use the 'path' values returned by jenkins_list_jobs."
-
 // Register adds every Jenkins tool to s.
 func (t *Tools) Register(s *mcp.Server) {
 	scope := "the Jenkins root"

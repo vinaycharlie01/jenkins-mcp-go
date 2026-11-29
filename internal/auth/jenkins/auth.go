@@ -83,7 +83,7 @@ func (c Cookie) Apply(r *http.Request) error {
 	if v == "" || strings.ContainsAny(v, "; \t\r\n\",\\") {
 		return errors.New("JENKINS_SESSION contains characters not allowed in a cookie value; paste only the cookie value")
 	}
-	r.AddCookie(&http.Cookie{Name: c.Name, Value: v})
+	r.AddCookie(&http.Cookie{Name: c.Name, Value: v}) //nolint:gosec // outgoing request cookie, not a server response Set-Cookie
 
 	return nil
 }

@@ -1,6 +1,7 @@
 package jenkins
 
 import (
+	"context"
 	"errors"
 	"net/http"
 	"os"
@@ -9,7 +10,7 @@ import (
 )
 
 func req() *http.Request {
-	r, _ := http.NewRequest(http.MethodGet, "https://jenkins.example.com/api/json", nil)
+	r, _ := http.NewRequestWithContext(context.Background(), http.MethodGet, "https://jenkins.example.com/api/json", nil)
 
 	return r
 }
