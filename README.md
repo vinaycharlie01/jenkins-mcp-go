@@ -1,6 +1,48 @@
 # jenkins-mcp-go
 
+[![CI](https://github.com/vinaycharlie01/jenkins-mcp-go/actions/workflows/ci.yml/badge.svg)](https://github.com/vinaycharlie01/jenkins-mcp-go/actions/workflows/ci.yml)
+[![Go Version](https://img.shields.io/badge/Go-1.27+-00ADD8?style=flat&logo=go)](https://golang.org)
+[![MCP Protocol](https://img.shields.io/badge/MCP-Compatible-blue?style=flat)](https://modelcontextprotocol.io)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A read-only [MCP](https://modelcontextprotocol.io) server, written in Go, that lets AI clients such as Claude Desktop and VS Code inspect **Jenkins**. Every call runs with **your own Jenkins credentials**, so Jenkins' authorization decides what you can see. It can be scoped to a single folder.
+
+## Installation
+
+### Homebrew (macOS / Linux)
+
+```bash
+brew install vinaycharlie01/tap/jenkins-mcp-go
+```
+
+### Download a binary
+
+Pre-built binaries for Linux, macOS and Windows (amd64 / arm64) are published with every [GitHub release](https://github.com/vinaycharlie01/jenkins-mcp-go/releases).
+
+```bash
+# Example: download the latest release for macOS arm64
+curl -LO https://github.com/vinaycharlie01/jenkins-mcp-go/releases/latest/download/jenkins-mcp-go_darwin_arm64.tar.gz
+tar xzf jenkins-mcp-go_darwin_arm64.tar.gz
+sudo mv jenkins-mcp-go /usr/local/bin/
+```
+
+### Docker
+
+```bash
+docker pull ghcr.io/vinaycharlie01/jenkins-mcp-go:latest
+```
+
+### Build from source
+
+Requires Go 1.27+ and [Task](https://taskfile.dev).
+
+```bash
+git clone https://github.com/vinaycharlie01/jenkins-mcp-go.git
+cd jenkins-mcp-go
+go install github.com/go-task/task/v3/cmd/task@latest
+task build
+# binary is at dist/jenkins-mcp-go (and symlinked/copied to dist/jenkins-mcp)
+```
 
 ## Tools
 

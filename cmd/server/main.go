@@ -21,8 +21,26 @@ import (
 )
 
 func main() {
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "--version", "-v", "version":
+			fmt.Printf("jenkins-mcp-go %s (commit: %s, built: %s)\n", version.Version, version.Commit, version.BuildDate)
+			return
+		case "--help", "-h", "help":
+			fmt.Println("jenkins-mcp-go - Read-only Jenkins MCP server for AI assistants")
+			fmt.Println()
+			fmt.Println("Usage:")
+			fmt.Println("  jenkins-mcp-go [flags]")
+			fmt.Println()
+			fmt.Println("Flags:")
+			fmt.Println("  -h, --help     Show help")
+			fmt.Println("  -v, --version  Show version")
+			return
+		}
+	}
+
 	if err := run(); err != nil {
-		fmt.Fprintln(os.Stderr, "jenkins-mcp:", err)
+		fmt.Fprintln(os.Stderr, "jenkins-mcp-go:", err)
 		os.Exit(1)
 	}
 }

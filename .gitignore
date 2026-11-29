@@ -42,3 +42,6 @@ coverage.out
 !.env.example
 *.token
 *.session
+trivy-results.sarif
+sbom.spdx.json
+.goreleaser/
